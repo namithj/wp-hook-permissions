@@ -203,7 +203,17 @@
 
 			rows += '</td>';
 			rows += '<td>' + esc( h.group ) + '</td>';
-			rows += '<td class="wphp-note">' + esc( h.note || '' ) + '</td>';
+			rows += '<td class="wphp-note">';
+
+			if ( h.core_desc ) {
+				rows += '<span class="wphp-note-core">' + esc( h.core_desc ) + '</span>';
+			}
+
+			if ( h.author_note ) {
+				rows += '<span class="wphp-note-author"><strong>' + esc( guard.i18n.authorNote ) + '</strong> ' + esc( h.author_note ) + '</span>';
+			}
+
+			rows += '</td>';
 			rows += '<td class="wphp-perm-cell">';
 			rows += '<label class="wphp-perm-label">';
 			rows += '<input type="checkbox" class="wphp-perm-check" data-hook="' + escAttr( h.hook ) + '" value="1"' + checked + '> ';

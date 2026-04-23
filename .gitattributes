@@ -1,0 +1,23 @@
+# Files and directories marked export-ignore are excluded from `git archive`
+# exports and therefore from the release zip built by the release workflow.
+
+# ── Development tooling ─────────────────────────────────────────────────────
+.github/                  export-ignore
+.gitattributes            export-ignore
+.gitignore                export-ignore
+.phpunit.result.cache     export-ignore
+bin/                      export-ignore
+composer.json             export-ignore
+composer.lock             export-ignore
+patchwork.json            export-ignore
+phpcs.xml.dist            export-ignore
+phpstan.neon              export-ignore
+phpunit.xml.dist          export-ignore
+tests/                    export-ignore
+vendor/                   export-ignore
+
+# ── Documentation (dev-facing) ───────────────────────────────────────────────
+readme.md                 export-ignore
+
+# ── OS / editor artefacts ────────────────────────────────────────────────────
+.DS_Store                 export-ignore

@@ -265,6 +265,7 @@ class ActivationGuard {
 					'colGroup'     => __( 'Group', 'wp-hook-permissions' ),
 					'colNote'      => __( 'Note', 'wp-hook-permissions' ),
 					'colAllow'     => __( 'Allow', 'wp-hook-permissions' ),
+					'authorNote'   => __( 'Author note:', 'wp-hook-permissions' ),
 					'noHooks'      => __( 'No hook registrations detected.', 'wp-hook-permissions' ),
 					'guardNotice'  => __( 'Hook permissions must be reviewed before activation.', 'wp-hook-permissions' ),
 					'guardBlocked' => __( 'Plugin/theme activation blocked: please use the Hook Permissions review flow.', 'wp-hook-permissions' ),
@@ -368,11 +369,12 @@ class ActivationGuard {
 			}
 
 			$deduplicated[ $hook ] = [
-				'hook'    => $hook,
-				'type'    => $entry['type'],
-				'group'   => $this->grouper->group_for( $hook ),
-				'allowed' => $this->store->is_allowed( $item, $hook ),
-				'note'    => isset( $notes[ $hook ] ) ? $notes[ $hook ] : '',
+				'hook'        => $hook,
+				'type'        => $entry['type'],
+				'group'       => $this->grouper->group_for( $hook ),
+				'allowed'     => $this->store->is_allowed( $item, $hook ),
+				'core_desc'   => $this->grouper->description_for( $hook ),
+				'author_note' => isset( $notes[ $hook ] ) ? $notes[ $hook ] : '',
 			];
 		}
 

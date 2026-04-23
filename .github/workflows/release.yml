@@ -41,52 +41,44 @@ jobs:
 
       # -----------------------------------------------------------------------
       # 4. Build the distributable zip
-      #    - excludes dev-only files (tests, composer dev-deps, dot-files, etc.)
-      #    - includes the universal MU loader (plugins.php) at the archive root
+      #    - git archive respects .gitattributes export-ignore entries, so all
+      #      dev-only files are excluded automatically.
+      #    - the archive prefix puts everything under wp-hook-permissions/
+      #    - the universal MU loader (plugins.php) is appended afterwards
       # -----------------------------------------------------------------------
       - name: Build release zip
         run: |
           VERSION="${{ steps.version.outputs.VERSION }}"
           ARCHIVE="wp-hook-permissions-${VERSION}.zip"
 
-          # Assemble dist directory
-          mkdir -p dist/wp-hook-permissions
+          # Export the tagged tree — export-ignore entries in .gitattributes
+          # are honoured automatically by git archive.
+          git archive \
+            --format=zip \
+            --prefix=wp-hook-permissions/ \
+            --output="${ARCHIVE}" \
+            HEAD
 
-          rsync -a \
-            --exclude='.git' \
-            --exclude='.github' \
-            --exclude='tests/' \
-            --exclude='vendor/' \
-            --exclude='node_modules/' \
-            --exclude='composer.json' \
-            --exclude='composer.lock' \
-            --exclude='phpcs.xml.dist' \
-            --exclude='phpunit.xml.dist' \
-            --exclude='phpstan.neon' \
-            --exclude='copilot-instructions.md' \
-            --exclude='*.DS_Store' \
-            ./ dist/wp-hook-permissions/
+          # Append the universal MU loader at the archive root (outside the
+          # plugin subfolder) so the zip is fully self-contained.
+          cat > plugins.php <<'LOADER'
+<?php
+/**
+ * Universal MU plugin loader.
+ *
+ * Place this file at wp-content/mu-plugins/plugins.php.
+ * It automatically requires <slug>/<slug>.php for every subdirectory.
+ */
+defined( 'ABSPATH' ) || exit;
+foreach ( glob( __DIR__ . '/*', GLOB_ONLYDIR ) as $plugin_dir ) {
+    $slug = basename( $plugin_dir );
+    $file = $plugin_dir . '/' . $slug . '.php';
+    if ( file_exists( $file ) ) { require_once $file; }
+}
+LOADER
 
-          # Add the universal MU loader so the zip is fully self-contained.
-          cat > dist/plugins.php <<'LOADER'
-          <?php
-          /**
-           * Universal MU plugin loader.
-           *
-           * Place this file at wp-content/mu-plugins/plugins.php.
-           * It automatically requires <slug>/<slug>.php for every subdirectory.
-           */
-          defined( 'ABSPATH' ) || exit;
-          foreach ( glob( __DIR__ . '/*', GLOB_ONLYDIR ) as $plugin_dir ) {
-              $slug = basename( $plugin_dir );
-              $file = $plugin_dir . '/' . $slug . '.php';
-              if ( file_exists( $file ) ) { require_once $file; }
-          }
-          LOADER
-
-          cd dist
-          zip -r "../${ARCHIVE}" wp-hook-permissions/ plugins.php
-          cd ..
+          zip "${ARCHIVE}" plugins.php
+          rm plugins.php
 
           echo "ARCHIVE=${ARCHIVE}" >> "$GITHUB_ENV"
 
