@@ -1,0 +1,5 @@
+{
+    "init": "Bootstraps the sample plugin on every request.",
+    "admin_init": "Registers the sample plugin settings in wp-admin.",
+    "the_content": "Appends a footer banner to every post."
+}

@@ -1,0 +1,26 @@
+{
+    "admin_init": {
+        "description": "Fires as an admin screen or script is being initialized.",
+        "group": "admin"
+    },
+    "init": {
+        "description": "Fires after WordPress has finished loading but before any headers are sent.",
+        "group": "system"
+    },
+    "pre_get_posts": {
+        "description": "Fires after the query variable object is created, but before the actual query is run.",
+        "group": "database"
+    },
+    "the_content": {
+        "description": "Filters the post content.",
+        "group": "content"
+    },
+    "wp_head": {
+        "description": "Prints scripts or data in the head tag on the front end.",
+        "group": "frontend"
+    },
+    "wp_login": {
+        "description": "Fires after the user has successfully logged in.",
+        "group": "auth"
+    }
+}

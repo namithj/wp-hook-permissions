@@ -1,0 +1,63 @@
+<?xml version="1.0"?>
+<ruleset xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         name="WP Hook Permissions"
+         xsi:noNamespaceSchemaLocation="vendor/squizlabs/php_codesniffer/phpcs.xsd">
+
+    <description>WP Hook Permissions PHPCS configuration</description>
+
+    <!-- Files and directories to check. -->
+    <file>src/</file>
+
+    <!-- Exclude generated / third-party files. -->
+    <exclude-pattern>*/vendor/*</exclude-pattern>
+    <exclude-pattern>*/node_modules/*</exclude-pattern>
+
+    <!-- Use WordPress Coding Standards. -->
+    <rule ref="WordPress-Extra"/>
+    <rule ref="WordPress-Docs"/>
+    <rule ref="WordPress-Core"/>
+
+    <!-- Minimum PHP version for syntax checks. -->
+    <config name="minimum_supported_wp_version" value="6.5"/>
+    <config name="testVersion" value="7.4-"/>
+
+    <!-- Enforce function/hook prefix. -->
+    <rule ref="WordPress.NamingConventions.PrefixAllGlobals">
+        <properties>
+            <property name="prefixes" type="array">
+                <element value="wphp"/>
+                <element value="Smartlogix\WPHookPermissions"/>
+            </property>
+        </properties>
+    </rule>
+
+    <!-- Enforce text domain. -->
+    <rule ref="WordPress.WP.I18n">
+        <properties>
+            <property name="text_domain" type="array">
+                <element value="wp-hook-permissions"/>
+            </property>
+        </properties>
+    </rule>
+
+    <!-- Allow PSR-4 file naming inside src/. -->
+    <rule ref="WordPress.Files.FileName">
+        <properties>
+            <property name="strict_class_file_names" value="false"/>
+        </properties>
+        <exclude name="WordPress.Files.FileName.NotHyphenatedLowercase"/>
+        <exclude name="WordPress.Files.FileName.InvalidClassFileName"/>
+    </rule>
+
+    <!-- Allow short array syntax (PHP 5.4+) — overrides WordPress-Core which bans it. -->
+    <rule ref="Generic.Arrays.DisallowLongArraySyntax"/>
+    <rule ref="Universal.Arrays.DisallowShortArraySyntax">
+        <exclude name="Universal.Arrays.DisallowShortArraySyntax.Found"/>
+    </rule>
+
+    <!-- Suppress false-positive "commented out code" for /* @var */ type annotations. -->
+    <rule ref="Squiz.PHP.CommentedOutCode">
+        <exclude name="Squiz.PHP.CommentedOutCode.Found"/>
+    </rule>
+
+</ruleset>

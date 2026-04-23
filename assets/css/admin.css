@@ -1,0 +1,149 @@
+/* ==========================================================================
+   WP Hook Permissions — Admin styles
+   ========================================================================== */
+
+/* Wrap -------------------------------------------------------------------- */
+.wphp-wrap {
+	max-width: 1200px;
+}
+
+.wphp-wrap h1 {
+	margin-bottom: 1em;
+}
+
+/* Plugin list table ------------------------------------------------------- */
+.wphp-plugin-list .wphp-col-count {
+	width: 120px;
+}
+
+.wphp-plugin-list .wphp-col-actions {
+	width: 160px;
+}
+
+.wphp-plugin-file {
+	font-family: Consolas, Monaco, "Andale Mono", monospace;
+	font-size: 11px;
+	color: #6d7983;
+}
+
+/* Back button spacing ----------------------------------------------------- */
+.wphp-wrap .button + .notice {
+	margin-top: 1em;
+}
+
+/* Form -------------------------------------------------------------------- */
+.wphp-form {
+	margin-top: 1em;
+}
+
+.wphp-form .submit {
+	padding-left: 0;
+}
+
+/* Permissions table ------------------------------------------------------- */
+.wphp-table {
+	width: 100%;
+	border-collapse: collapse;
+	margin-top: 1em;
+}
+
+.wphp-table th,
+.wphp-table td {
+	padding: 8px 12px;
+	text-align: left;
+	vertical-align: middle;
+	border-bottom: 1px solid #f0f0f1;
+}
+
+.wphp-table th {
+	background: #f6f7f7;
+	font-weight: 600;
+	font-size: 12px;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+	color: #50575e;
+}
+
+.wphp-table tr:hover td {
+	background: #f6f7f7;
+}
+
+/* Group heading ----------------------------------------------------------- */
+.wphp-group-heading td {
+	background: #f0f0f1;
+	font-weight: 600;
+	font-size: 12px;
+	text-transform: uppercase;
+	letter-spacing: 0.05em;
+	color: #3c434a;
+	padding: 6px 12px;
+}
+
+/* Callback label ---------------------------------------------------------- */
+.wphp-callback {
+	font-family: Consolas, Monaco, "Andale Mono", monospace;
+	font-size: 12px;
+	color: #50575e;
+}
+
+/* Status badges ----------------------------------------------------------- */
+.wphp-status-allowed {
+	color: #00a32a;
+	font-weight: 600;
+}
+
+.wphp-status-denied {
+	color: #d63638;
+	font-weight: 600;
+}
+
+/* Permission notes -------------------------------------------------------- */
+.wphp-note {
+	font-style: italic;
+	color: #6d7983;
+	font-size: 12px;
+}
+
+.wphp-note-core {
+	display: block;
+	font-size: 12px;
+	color: #50575e;
+	line-height: 1.5;
+}
+
+.wphp-note-author {
+	display: block;
+	font-size: 12px;
+	color: #6d7983;
+	font-style: italic;
+	margin-top: 4px;
+	line-height: 1.5;
+}
+
+/* Log table --------------------------------------------------------------- */
+.wphp-log-table {
+	width: 100%;
+	border-collapse: collapse;
+	margin-top: 1em;
+	font-size: 13px;
+}
+
+.wphp-log-table th,
+.wphp-log-table td {
+	padding: 6px 10px;
+	text-align: left;
+	border-bottom: 1px solid #f0f0f1;
+}
+
+.wphp-log-table th {
+	background: #f6f7f7;
+	font-weight: 600;
+}
+
+/* Responsive -------------------------------------------------------------- */
+@media screen and (max-width: 782px) {
+	.wphp-table th:nth-child(3),
+	.wphp-table td:nth-child(3) {
+		display: none;
+	}
+}

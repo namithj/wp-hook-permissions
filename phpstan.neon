@@ -1,0 +1,17 @@
+includes:
+    - vendor/szepeviktor/phpstan-wordpress/extension.neon
+
+parameters:
+    phpVersion: 70400
+    level: 5
+    paths:
+        - src/
+    excludePaths:
+        - vendor/
+    treatPhpDocTypesAsCertain: false
+    bootstrapFiles:
+        - tests/phpstan-bootstrap.php
+    ignoreErrors:
+        -
+            message: '#Property Smartlogix\\WPHookPermissions\\Admin\\ActivationGuard::\$tracker is never read, only written\.#'
+            path: src/Admin/ActivationGuard.php

@@ -1,0 +1,156 @@
+/* ==========================================================================
+   WP Hook Permissions — Activation Guard modal
+   ========================================================================== */
+
+/* Overlay / backdrop -------------------------------------------------------- */
+.wphp-guard-overlay {
+	position: fixed;
+	inset: 0;
+	background: rgba( 0, 0, 0, 0.65 );
+	z-index: 100000;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 20px;
+	box-sizing: border-box;
+}
+
+/* Modal shell --------------------------------------------------------------- */
+.wphp-guard-modal {
+	background: #fff;
+	border-radius: 4px;
+	box-shadow: 0 8px 32px rgba( 0, 0, 0, 0.28 );
+	width: 100%;
+	max-width: 860px;
+	max-height: 82vh;
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+}
+
+/* Header -------------------------------------------------------------------- */
+.wphp-guard-modal__header {
+	padding: 16px 20px 14px;
+	border-bottom: 1px solid #dcdcde;
+	flex-shrink: 0;
+}
+
+.wphp-guard-modal__header h2 {
+	margin: 0;
+	font-size: 18px;
+	font-weight: 600;
+	color: #1d2327;
+	line-height: 1.3;
+}
+
+/* Body ---------------------------------------------------------------------- */
+.wphp-guard-modal__body {
+	flex: 1 1 auto;
+	overflow-y: auto;
+	padding: 16px 20px;
+}
+
+/* Warning note inside body */
+.wphp-guard-notice {
+	margin: 0 0 12px !important;
+}
+
+/* Loading indicator */
+.wphp-guard-loading {
+	text-align: center;
+	color: #50575e;
+	padding: 28px 0;
+}
+
+/* Footer -------------------------------------------------------------------- */
+.wphp-guard-modal__footer {
+	padding: 12px 20px;
+	border-top: 1px solid #dcdcde;
+	display: flex;
+	gap: 8px;
+	justify-content: flex-end;
+	flex-shrink: 0;
+}
+
+/* Hook table inside modal --------------------------------------------------- */
+.wphp-guard-table {
+	margin: 0;
+	table-layout: fixed;
+	width: 100%;
+}
+
+.wphp-guard-table th,
+.wphp-guard-table td {
+	padding: 7px 10px;
+	vertical-align: middle;
+	word-break: break-word;
+}
+
+.wphp-guard-table th {
+	background: #f6f7f7;
+	font-size: 12px;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+	color: #50575e;
+}
+
+/* Column widths */
+.wphp-guard-table th:nth-child(1),
+.wphp-guard-table td:nth-child(1) { width: 34%; }
+.wphp-guard-table th:nth-child(2),
+.wphp-guard-table td:nth-child(2) { width: 14%; }
+.wphp-guard-table th:nth-child(3),
+.wphp-guard-table td:nth-child(3) { width: 40%; }
+.wphp-guard-table th:nth-child(4),
+.wphp-guard-table td:nth-child(4) { width: 12%; }
+
+.wphp-guard-table tr:hover td {
+	background: #f6f7f7;
+}
+
+/* Group separator rows */
+.wphp-group-row td {
+	background: #f0f0f1 !important;
+	font-weight: 600;
+	font-size: 11px;
+	text-transform: uppercase;
+	letter-spacing: 0.06em;
+	color: #3c434a;
+	padding: 5px 10px;
+}
+
+/* Hook type badge */
+.wphp-hook-type {
+	font-size: 11px;
+	color: #8c8f94;
+}
+
+/* Allow toggle */
+.wphp-perm-cell {
+	text-align: center;
+}
+
+.wphp-perm-label {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	cursor: pointer;
+	font-size: 13px;
+	color: #2c3338;
+}
+
+/* Responsive --------------------------------------------------------------- */
+@media screen and ( max-width: 782px ) {
+	.wphp-guard-table th:nth-child(3),
+	.wphp-guard-table td:nth-child(3) {
+		display: none;
+	}
+
+	.wphp-guard-table th:nth-child(1),
+	.wphp-guard-table td:nth-child(1) { width: 46%; }
+	.wphp-guard-table th:nth-child(2),
+	.wphp-guard-table td:nth-child(2) { width: 30%; }
+	.wphp-guard-table th:nth-child(4),
+	.wphp-guard-table td:nth-child(4) { width: 24%; }
+}
