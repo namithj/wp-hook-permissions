@@ -44,7 +44,6 @@ jobs:
       #    - git archive respects .gitattributes export-ignore entries, so all
       #      dev-only files are excluded automatically.
       #    - the archive prefix puts everything under wp-hook-permissions/
-      #    - the universal MU loader (plugins.php) is appended afterwards
       # -----------------------------------------------------------------------
       - name: Build release zip
         run: |
@@ -58,27 +57,6 @@ jobs:
             --prefix=wp-hook-permissions/ \
             --output="${ARCHIVE}" \
             HEAD
-
-          # Append the universal MU loader at the archive root (outside the
-          # plugin subfolder) so the zip is fully self-contained.
-          cat > plugins.php <<'LOADER'
-<?php
-/**
- * Universal MU plugin loader.
- *
- * Place this file at wp-content/mu-plugins/plugins.php.
- * It automatically requires <slug>/<slug>.php for every subdirectory.
- */
-defined( 'ABSPATH' ) || exit;
-foreach ( glob( __DIR__ . '/*', GLOB_ONLYDIR ) as $plugin_dir ) {
-    $slug = basename( $plugin_dir );
-    $file = $plugin_dir . '/' . $slug . '.php';
-    if ( file_exists( $file ) ) { require_once $file; }
-}
-LOADER
-
-          zip "${ARCHIVE}" plugins.php
-          rm plugins.php
 
           echo "ARCHIVE=${ARCHIVE}" >> "$GITHUB_ENV"
 
@@ -101,8 +79,7 @@ LOADER
             ### Installation
             1. Download `${{ env.ARCHIVE }}` below.
             2. Unzip and upload the `wp-hook-permissions/` folder to `wp-content/mu-plugins/`.
-            3. If you don't already have `wp-content/mu-plugins/plugins.php`, copy the included `plugins.php` there.
-            4. No activation step — must-use plugins load automatically.
+            3. No activation step — must-use plugins load automatically.
 
             ### Checksum
             Verify the download integrity with the `.sha256` file.
