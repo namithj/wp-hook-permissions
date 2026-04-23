@@ -232,6 +232,9 @@ class UI {
 
 		$this->store->save();
 
+		// Dismiss the activation notice now that permissions have been reviewed.
+		$this->notices->remove( 'activated-' . sanitize_key( $plugin_file ) );
+
 		wp_safe_redirect(
 			add_query_arg(
 				[
@@ -380,55 +383,26 @@ class UI {
 			<?php if ( empty( $active_hooks ) ) : ?>
 				<p><?php esc_html_e( 'No hook registrations have been tracked yet for active plugins. Browse your site to populate the hook inventory.', 'wp-hook-permissions' ); ?></p>
 			<?php else : ?>
-				<table class="wp-list-table widefat fixed striped wphp-plugin-list">
-					<thead>
-						<tr>
-							<th><?php esc_html_e( 'Plugin', 'wp-hook-permissions' ); ?></th>
-							<th class="wphp-col-count"><?php esc_html_e( 'Hooks Tracked', 'wp-hook-permissions' ); ?></th>
-							<th class="wphp-col-count"><?php esc_html_e( 'Denied', 'wp-hook-permissions' ); ?></th>
-							<th class="wphp-col-actions"><?php esc_html_e( 'Actions', 'wp-hook-permissions' ); ?></th>
-						</tr>
-					</thead>
-					<tbody>
-						<?php foreach ( $active_hooks as $plugin_file => $hooks ) : ?>
-							<?php
-							$hook_count   = count( $hooks );
-							$denied_count = count(
-								array_filter(
-									array_keys( $hooks ),
-									fn( string $hook ) => ! $this->store->is_allowed( $plugin_file, $hook )
-								)
-							);
-							$manage_url   = add_query_arg(
-								[
-									'page'   => self::PAGE_SLUG,
-									'plugin' => rawurlencode( $plugin_file ),
-								],
-								admin_url( 'tools.php' )
-							);
-							?>
-							<tr>
-								<td>
-									<strong><?php echo esc_html( $this->plugin_display_name( $plugin_file ) ); ?></strong>
-									<br><span class="wphp-plugin-file"><?php echo esc_html( $plugin_file ); ?></span>
-								</td>
-								<td><?php echo esc_html( (string) $hook_count ); ?></td>
-								<td>
-									<?php if ( $denied_count > 0 ) : ?>
-										<span class="wphp-status-denied"><?php echo esc_html( (string) $denied_count ); ?></span>
-									<?php else : ?>
-										<?php echo esc_html( (string) $denied_count ); ?>
-									<?php endif; ?>
-								</td>
-								<td>
-									<a href="<?php echo esc_url( $manage_url ); ?>" class="button button-small">
-										<?php esc_html_e( 'Manage Permissions', 'wp-hook-permissions' ); ?>
-									</a>
-								</td>
-							</tr>
-						<?php endforeach; ?>
-					</tbody>
-				</table>
+				<?php
+				$rows = [];
+				foreach ( $active_hooks as $plugin_file => $hooks ) {
+					$rows[] = [
+						'plugin_file'  => $plugin_file,
+						'display_name' => $this->plugin_display_name( $plugin_file ),
+						'hook_count'   => count( $hooks ),
+						'denied_count' => count(
+							array_filter(
+								array_keys( $hooks ),
+								fn( string $hook ) => ! $this->store->is_allowed( $plugin_file, $hook )
+							)
+						),
+					];
+				}
+
+				$plugin_table = new PluginListTable( $rows );
+				$plugin_table->prepare_items();
+				$plugin_table->display();
+				?>
 			<?php endif; ?>
 		</div>
 		<?php
@@ -514,52 +488,14 @@ class UI {
 			<input type="hidden" name="wphp_plugin_file" value="<?php echo esc_attr( $plugin_file ); ?>">
 
 			<?php foreach ( $groups as $group ) : ?>
-				<?php
-				if ( empty( $grouped[ $group ] ) ) :
-					continue;
-endif;
-				?>
+				<?php if ( empty( $grouped[ $group ] ) ) { continue; } ?>
 
 				<h2 class="wphp-group-heading"><?php echo esc_html( ucfirst( $group ) ); ?></h2>
-				<table class="widefat wphp-table">
-					<thead>
-						<tr>
-							<th><?php esc_html_e( 'Hook', 'wp-hook-permissions' ); ?></th>
-							<th><?php esc_html_e( 'Callback(s)', 'wp-hook-permissions' ); ?></th>
-							<th><?php esc_html_e( 'Note', 'wp-hook-permissions' ); ?></th>
-							<th><?php esc_html_e( 'Allow', 'wp-hook-permissions' ); ?></th>
-						</tr>
-					</thead>
-					<tbody>
-					<?php foreach ( $grouped[ $group ] as $hook => $data ) : ?>
-						<tr>
-							<td><code><?php echo esc_html( $hook ); ?></code></td>
-							<td>
-								<?php foreach ( $data['callbacks'] as $hash => $meta ) : ?>
-									<span class="wphp-callback"><?php echo esc_html( $meta['label'] ); ?></span><br>
-								<?php endforeach; ?>
-							</td>
-							<td>
-								<?php if ( '' !== $data['core_desc'] ) : ?>
-									<span class="wphp-note-core"><?php echo esc_html( $data['core_desc'] ); ?></span>
-								<?php endif; ?>
-								<?php if ( '' !== $data['author_note'] ) : ?>
-									<span class="wphp-note-author">
-										<strong><?php esc_html_e( 'Author note:', 'wp-hook-permissions' ); ?></strong>
-										<?php echo esc_html( $data['author_note'] ); ?>
-									</span>
-								<?php endif; ?>
-							</td>
-							<td>
-								<input type="checkbox"
-										name="wphp_hooks[<?php echo esc_attr( $hook ); ?>]"
-										value="1"
-										<?php checked( $data['allowed'] ); ?>>
-							</td>
-						</tr>
-					<?php endforeach; ?>
-					</tbody>
-				</table>
+				<?php
+				$hook_table = new HookPermissionsTable( $grouped[ $group ] );
+				$hook_table->prepare_items();
+				$hook_table->display();
+				?>
 			<?php endforeach; ?>
 
 			<p class="submit">
