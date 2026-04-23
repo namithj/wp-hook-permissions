@@ -8,6 +8,15 @@
 
 ---
 
+> [!WARNING]
+> **Proof of Concept**
+>
+> This plugin is an exploratory implementation intended to surface ideas and spark discussion around giving WordPress administrators granular visibility and control over hook callbacks.
+>
+> The goal is to demonstrate what a more elaborate and more secure implementation could look like, and to invite feedback from the WordPress community on the approach, API surface, and threat model before investing in a fuller solution.
+
+---
+
 ## Overview
 
 WP Hook Permissions is a must-use plugin that gives site administrators full visibility and control over the WordPress hook system. It passively tracks every `add_action()` and `add_filter()` call, attributes each callback to its source plugin or theme, and lets you allow or deny hooks on a per-plugin basis — without touching any plugin code.
